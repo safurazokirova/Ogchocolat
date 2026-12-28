@@ -1,11 +1,11 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{background:#1c1613;color:#fff;font-family:sans-serif;margin:0;padding-bottom:80px}</style><script src="https://telegram.org"></script>
+<style>body{background:#1c1613;color:#fff;font-family:sans-serif;margin:0;padding-bottom:80px}</style><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>header{text-align:center;padding:15px;background:#2b211c}h1 span{color:#d48c46}#tabs{display:flex;overflow-x:auto;gap:8px;padding:10px}.tab{background:#2b211c;color:#fff;border:1px solid #44352d;padding:8px 14px;border-radius:20px;white-space:nowrap}.tab.on{background:#d48c46;border-color:#d48c46}#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{background:#2b211c;padding:10px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between}.card img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}.btn{background:#d48c46;color:#fff;border:none;padding:9px;border-radius:8px;width:100%;font-weight:700;margin-top:8px}#bar{position:fixed;bottom:0;left:0;right:0;background:#2b211c;padding:12px;display:none;justify-content:space-between;align-items:center}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:flex-end}.box{background:#2b211c;width:100%;padding:20px;border-radius:16px 16px 0 0}input{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #554339;background:#1c1613;color:#fff;box-sizing:border-box}</style>
 </head><body><header><h1>Chocolat <span>House</span></h1></header><div id="tabs"></div><div id="grid"></div>
 <div id="bar"><span id="sum">0 so'm</span><button class="btn" style="width:auto;margin:0" onclick="openM()">Buyurtma berish</button></div>
 <div id="modal"><div class="box"><h3>Buyurtma</h3><div id="list"></div><input id="uName" placeholder="Ismingiz"><input id="uTel" placeholder="Telefon"><input id="uAdr" placeholder="Manzil"><button class="btn" onclick="send()">Menejerga yuborish</button><button class="btn" style="background:#44352d" onclick="closeM()">Yopish</button></div></div>
 <script>
-const M="MohigulYD",cats=["Hammasi","Sovg'abop to'plamlar","Sutli shokolad","Qora shokolad","Mevali shokolad"];
+const M="Ogchocolat",cats=["Hammasi","Sovg'abop to'plamlar","Sutli shokolad","Qora shokolad","Mevali shokolad"];
 const items=[
 {id:1,c:"Sovg'abop to'plamlar",n:"Chocolat House Premium Box",d:"Yaqinlaringiz uchun 16 xil qo'l mehnati shokoladlar to'plami",p:185000,i:"ch1.jpg"},
 {id:2,c:"Sutli shokolad",n:"Belgiya sutli shokoladi",d:"Mayin sutli shokolad va qovurilgan funduk yong'oqlari, 150 gr",p:95000,i:"ch2.jpg"},
