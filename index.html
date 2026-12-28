@@ -1,1 +1,73 @@
-код поставить 
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#181a20;color:#fff;font-family:sans-serif;margin:0;padding-bottom:80px}</style><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>header{text-align:center;padding:15px;background:#23262f}h1 span{color:#ff4d94}#tabs{display:flex;overflow-x:auto;gap:8px;padding:10px}.tab{background:#23262f;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:20px;white-space:nowrap}.tab.on{background:#ff4d94;border-color:#ff4d94}#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{background:#23262f;padding:10px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between}.card img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}.btn{background:#ff4d94;color:#fff;border:none;padding:9px;border-radius:8px;width:100%;font-weight:700;margin-top:8px}#bar{position:fixed;bottom:0;left:0;right:0;background:#23262f;padding:12px;display:none;justify-content:space-between;align-items:center}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:flex-end}.box{background:#23262f;width:100%;padding:20px;border-radius:16px 16px 0 0}input{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #444;background:#181a20;color:#fff;box-sizing:border-box}</style>
+</head><body><header><h1>My <span>Care</span> cosmetics</h1></header><div id="tabs"></div><div id="grid"></div>
+<div id="bar"><span id="sum">0 so'm</span><button class="btn" style="width:auto;margin:0" onclick="openM()">Buyurtma berish</button></div>
+<div id="modal"><div class="box"><h3>Buyurtma</h3><div id="list"></div><input id="uName" placeholder="Ismingiz"><input id="uTel" placeholder="Telefon"><input id="uAdr" placeholder="Manzil"><button class="btn" onclick="send()">Menejerga yuborish</button><button class="btn" style="background:#444" onclick="closeM()">Yopish</button></div></div>
+<script>
+const M="MohigulYD",cats=["Hammasi","SPFlar","Quruq yuzlar uchun","Muammoli yuzlar uchun","Dog'larga qarshi","Shampun va gel dlya dushlar"];
+const items=[
+{id:1,c:"Muammoli yuzlar uchun",n:"AXIS-Y Calming Cream",d:"Akneli yuzlar uchun tinchlantiruvchi krem, 50 ml",p:140000,i:"1.jpg"},
+{id:2,c:"Muammoli yuzlar uchun",n:"SKIN1004 Centella Tea-Trica B5",d:"Yallig'lanishni bostiruvchi krem, 70 ml",p:155000,i:"2.jpg"},
+{id:3,c:"Muammoli yuzlar uchun",n:"Green Tomato Pore Toner",d:"Poralarni kichraytiruvchi lifting toner, 350 ml",p:199000,i:"3.jpg"},
+{id:4,c:"Quruq yuzlar uchun",n:"Lagom pH Cure Foam",d:"Yuz barrierini mustahkamlovchi yumshoq penka",p:120000,i:"4.jpg"},
+{id:5,c:"Quruq yuzlar uchun",n:"Bioderma Sensibio H2O",d:"Sezgir teri uchun mitsellyar suv, 500 ml",p:240000,i:"5.jpg"},
+{id:6,c:"Muammoli yuzlar uchun",n:"Beplain Mung Bean Water",d:"Yumshoq mitsellyar suv, 400 ml",p:190000,i:"6.jpg"},
+{id:7,c:"Quruq yuzlar uchun",n:"Torriden Dive-In Water",d:"Gialuron kislotali mitsellyar suv, 400 ml",p:190000,i:"7.jpg"},
+{id:8,c:"Quruq yuzlar uchun",n:"Lagom Micro Cleansing Water",d:"Sezgir yuzlar uchun mitsellyar suv, 400 ml",p:190000,i:"8.jpg"},
+{id:9,c:"Dog'larga qarshi",n:"Celimax Retinal Shot Cream",d:"Ajin va dog'larga qarshi retinolli krem, 30 ml",p:185000,i:"9.jpg"},
+{id:10,c:"Quruq yuzlar uchun",n:"Dr. Althea Aqua Marine",d:"Barcha yuz turlari uchun namlantiruvchi krem, 50 ml",p:120000,i:"10.jpg"},
+{id:11,c:"Dog'larga qarshi",n:"Dr. Althea 345 Relief Cream",d:"Qizarish va qizil dog'larga qarshi krem, 50 ml",p:180000,i:"11.jpg"},
+{id:12,c:"Shampun va gel dlya dushlar",n:"Tsubaki Premium EX Shampun",d:"Soch to'kilishiga qarshi tiklovchi shampun",p:140000,i:"12.jpg"},
+{id:13,c:"Quruq yuzlar uchun",n:"Ongredients Mist Sprey",d:"Yuz tonini tiniqlashtiruvchi va namlantiruvchi sprey",p:110000,i:"13.jpg"},
+{id:14,c:"SPFlar",n:"Lagom Cellus Sun Gel+",d:"Tonsiz quyoshdan himoya kremi",p:135000,i:"14.jpg"},
+{id:15,c:"SPFlar",n:"Lagom Airy Velvet Sun Stick",d:"Quyoshdan himoya qiluvchi qulay stik",p:155000,i:"15.jpg"},
+{id:16,c:"SPFlar",n:"Round Lab SPF",d:"Lifting effekt beruvchi tonsiz SPF krem",p:130000,i:"16.jpg"},
+{id:17,c:"SPFlar",n:"SKIN1004 Centella Pushti SPF",d:"Yog'li yuzlar uchun matoviy ton beruvchi SPF",p:130000,i:"17.jpg"},
+{id:18,c:"SPFlar",n:"SKIN1004 Centella Oq SPF",d:"Yuzga yorqin (glow) ton beruvchi SPF",p:130000,i:"18.jpg"},
+{id:19,c:"SPFlar",n:"Medicube SPF",d:"Yuzga glow ton beruvchi quyoshdan himoya kremi",p:130000,i:"19.jpg"}
+];
+let cur="Hammasi",cart={};
+const f=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";
+function draw(){
+document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="tab ${cur===c?'on':''}" onclick="cur='${c.replace(/'/g,"\\'")}';draw()">${c}</button>`).join("");
+const arr=cur==="Hammasi"?items:items.filter(x=>x.c===cur);
+document.getElementById("grid").innerHTML=arr.map(p=>`<div class="card"><div><img src="${p.i}"><b>${p.n}</b><p style="font-size:12px;color:#aaa;margin:4px 0">${p.d}</p></div><div><div style="color:#ff4d94;font-weight:700">${f(p.p)}</div>${cart[p.id]?`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><button class="btn" style="width:36px;margin:0;background:#333" onclick="chg(${p.id},-1)">-</button><b>${cart[p.id]}</b><button class="btn" style="width:36px;margin:0" onclick="chg(${p.id},1)">+</button></div>`:`<button class="btn" onclick="add(${p.id})">Savatga</button>`}</div></div>`).join("");
+let tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x)tot+=x.p*cart[id];}
+document.getElementById("bar").style.display=tot>0?"flex":"none";
+document.getElementById("sum").innerText="Jami: "+f(tot);
+}
+function add(id){cart[id]=(cart[id]||0)+1;draw();}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();if(document.getElementById("modal").style.display==="flex")Object.keys(cart).length?openM():closeM();}
+function del(id){delete cart[id];draw();Object.keys(cart).length?openM():closeM();}
+function openM(){
+let h="",tot=0;for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;border-bottom:1px solid #333;padding-bottom:6px"><div><b>${x.n}</b><br><small style="color:#aaa">${f(x.p)} x ${cart[id]}</small></div><div style="display:flex;align-items:center;gap:6px"><button onclick="chg(${id},-1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#333;color:#fff;font-size:16px">-</button><b>${cart[id]}</b><button onclick="chg(${id},1)" style="width:28px;height:28px;border-radius:6px;border:none;background:#ff4d94;color:#fff;font-size:16px">+</button><button onclick="del(${id})" style="border:none;background:none;color:#ff5555;font-size:16px;margin-left:4px">🗑️</button></div></div>`;}}
+document.getElementById("list").innerHTML=h+`<b style="color:#ff4d94;display:block;margin-top:10px">Jami: ${f(tot)}</b>`;
+document.getElementById("modal").style.display="flex";
+}
+function closeM(){document.getElementById("modal").style.display="none";}
+function send(){
+const n=document.getElementById("uName").value,t=document.getElementById("uTel").value,a=document.getElementById("uAdr").value;
+if(!n||!t||!a) return alert("Ism, telefon va manzilni kiriting!");
+if(n.trim().length<3||!/[a-zA-Zа-яА-ЯёЁўқғҳЎҚҒҲ]/.test(n)) return alert("Ismingizni to'liq kiriting (kamida 3 ta harf)!");
+if(!a||a.trim().length<4) return alert("Manzilingizni to'liq kiriting!");
+const tel=t.replace(/\D/g,"");
+if(!/^(998)?(90|91|93|94|95|97|98|99|33|50|55|77|88|20)\d{7}$/.test(tel)) return alert("To'g'ri O'zbekiston raqamini kiriting (masalan: 901234567)!");
+let txt="🌸 Yangi buyurtma (My Care):\n\n",tot=0;
+for(let id in cart){let x=items.find(a=>a.id==id);if(x){tot+=x.p*cart[id];txt+=`• ${x.n} (${cart[id]} dona) — ${f(x.p*cart[id])}\n`;}}
+txt+=`\n💰 Jami: ${f(tot)}\n👤 Mijoz: ${n}\n📞 Tel: ${t}\n📍 Manzil: ${a}`;
+window.location.href = "https://" + "t.me/" + "MohigulYD?text=" + encodeURIComponent(txt);
+}
+draw();
+const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+if (user && !sessionStorage.getItem('visited')) {
+  sessionStorage.setItem('visited', '1');
+  const msg = `👀 Вход в магазин:\nИмя: ${user.first_name}\nНик: @${user.username || 'нет'}\nID: ${user.id}`;
+  fetch('https://api.' + 'telegram.org/bot9117755708:AAHQyrNzy-Km_9aJvICWdb99cKat3ljwAFA/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: '-1005962509483', text: msg })
+  });
+}
+
+</script></body></html>
